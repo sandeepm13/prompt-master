@@ -1,7 +1,7 @@
 // Counts one download, then sends the browser to the latest release on GitHub,
 // falling back to the bundled Vercel file if GitHub API is unreachable or rate-limited.
 const REPO = 'sandeepm13/prompt-master';
-const FALLBACK_FILE = '/dotix-Setup-2.1.0.exe';
+const FALLBACK_FILE = '/dotix-Setup-2.1.3.exe';
 const KEY = 'dotix_downloads';
 
 const redisUrl = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;

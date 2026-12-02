@@ -876,3 +876,14 @@ def test_all_fail_gives_friendly_error(server):
 def test_no_keys_error():
     with pytest.raises(LLMError, match="No API key"):
         enhance("x", [Provider(name="g", base_url="https://api.example.com", model="m")])
+
+
+def test_tray_menu_items():
+    from master_prompt.tray import Tray
+
+    tray = Tray({"api_keys": lambda: None, "quit": lambda: None})
+    if tray.icon is not None:
+        import pystray
+
+        labels = [item.text for item in tray.icon.menu.items if item is not pystray.Menu.SEPARATOR]
+        assert labels == ["API keys…", "Quit"]

@@ -16,12 +16,11 @@ from __future__ import annotations
 import logging
 import os
 import queue
-import subprocess
 import threading
 import tkinter as tk
 
 from . import box, context, focus, llm, winapi
-from .config import CONFIG_PATH, DATA_DIR, ConfigError, Settings, load_settings, save_provider
+from .config import DATA_DIR, ConfigError, Settings, load_settings, save_provider
 from .hotkey import HotkeyListener, parse_hotkey
 from .tray import Tray
 from .ui import (
@@ -30,7 +29,6 @@ from .ui import (
 )
 
 log = logging.getLogger(__name__)
-LOG_PATH = DATA_DIR / "master-prompt.log"
 DOT_PATH = DATA_DIR / "float-dot.json"
 NOTES_PATH = DATA_DIR / "context-notes.json"   # "My context", saved per project / website / app
 
@@ -65,9 +63,6 @@ class App:
     def run(self) -> None:
         self.tray = Tray({
             "api_keys": lambda: self._post("open_keys"),
-            "open_config": lambda: self._open(CONFIG_PATH),
-            "open_log": lambda: self._open(LOG_PATH),
-            "reload": lambda: self._post("reload"),
             "quit": lambda: self._post("quit"),
         })
         self.tray.start()
@@ -422,13 +417,3 @@ class App:
 
     def _on_quit(self) -> None:
         self.root.quit()
-
-    def _open(self, path) -> None:
-        try:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            if not path.exists():
-                path.touch()
-            subprocess.Popen(["notepad.exe", str(path)])
-        except Exception as e:
-            log.exception("open failed")
-            self._post("error", f"Couldn't open {path}: {e}")

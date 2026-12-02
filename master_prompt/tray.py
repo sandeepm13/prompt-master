@@ -34,9 +34,6 @@ class Tray:
 
         menu = pystray.Menu(
             pystray.MenuItem("API keys…", act("api_keys")),
-            pystray.MenuItem("Open config", act("open_config")),
-            pystray.MenuItem("Reload config", act("reload")),
-            pystray.MenuItem("Open log", act("open_log")),
             pystray.Menu.SEPARATOR,
             pystray.MenuItem("Quit", act("quit")),
         )

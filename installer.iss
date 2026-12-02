@@ -4,7 +4,7 @@
 ; Settings + API key live in %APPDATA%\MasterPrompt and are kept on uninstall/upgrade.
 
 #ifndef AppVersion
-  #define AppVersion "2.1.0"
+  #define AppVersion "2.1.3"
 #endif
 
 [Setup]
